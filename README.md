@@ -150,6 +150,17 @@ While the collector runs, press **R** when a restriction is applied and **N**
 when normal flow is restored (on Windows no Enter is needed). These times are
 stored separately from the pressure data and are used to measure detection delay.
 
+### Hosted demo (Streamlit Community Cloud)
+
+`streamlit_app.py` is the entry point for a hosted copy. On first load it replays
+the SIMULATED `fixtures/demo.csv` (with its operator markers) into a temporary
+database, then shows the normal read-only dashboard with a banner saying so. A
+hosted link therefore shows **SIMULATED demo data only**: it has no collector,
+no ESP32 and no USB feed. To deploy: share.streamlit.io, Create app, repository
+`catherinearulanand/STP-SENTINEL`, branch `main`, main file `streamlit_app.py`,
+Python 3.12 under Advanced settings. Local use is unchanged: keep running
+`dashboard.py` next to `collector.py`.
+
 ---
 
 ## 3. Live input from the ESP32 over USB
@@ -281,6 +292,7 @@ start the dashboard, and run `python -m pytest` once so the passing line is on s
 | `inputs.py` | CSV and serial-line validation, duplicate/gap/restart tracking |
 | `storage.py` | SQLite schema, writes, read-only queries, exports |
 | `dashboard.py` | Streamlit operator view (read-only) |
+| `streamlit_app.py` | Hosted demo entry: replays the SIMULATED fixture, then runs the dashboard |
 | `fixtures/demo.csv` | SIMULATED demo data; `make_demo_fixture.py` regenerates it |
 | `fixtures/demo_markers.csv` | SIMULATED operator notes for the demo |
 | `firmware/esp32_stp_sentinel/` | Example ESP32 sender (untested) |

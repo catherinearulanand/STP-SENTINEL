@@ -20,6 +20,7 @@ import storage
 
 DB_PATH = os.environ.get("STP_SENTINEL_DB", str(storage.DEFAULT_DB))
 REFRESH = os.environ.get("STP_SENTINEL_REFRESH", "1s")
+DEMO_NOTE = os.environ.get("STP_SENTINEL_DEMO_NOTE")  # set only by streamlit_app.py (hosted demo)
 
 COLORS = {
     "raw": "#9c9c9c", "smoothed": "#257de0", "baseline": "#666666",
@@ -181,6 +182,8 @@ runs = storage.list_runs(conn) if conn else pd.DataFrame()
 st.title("STP Sentinel")
 st.caption("Pressure-deviation monitor prototype. Reports measured deviation and duration only; "
            "causes are stated only where the operator recorded what happened.")
+if DEMO_NOTE:
+    st.warning(DEMO_NOTE, icon=":material/science:")
 
 if runs.empty:
     st.info("No runs yet. Start the collector in another terminal, for example:\n\n"
