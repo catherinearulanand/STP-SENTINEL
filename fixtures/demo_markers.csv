@@ -1,0 +1,3 @@
+elapsed_s,kind,note
+50,RESTRICTION,SIMULATED operator marker: restriction applied in fixture
+60,RESTORATION,SIMULATED operator marker: normal flow restored in fixture
